@@ -349,10 +349,16 @@ syncAnonCounter();
 
 form?.addEventListener("submit", async (e) => {
     e.preventDefault();
-    statusEl.textContent = "Enviando...";
+    if (statusEl) statusEl.textContent = "Enviando...";
+
+    const endpoint = form.getAttribute("action") || "https://api.web3forms.com/submit";
+
     try {
-        const payload = Object.fromEntries(new FormData(form).entries());
-        const res = await fetch(form.action, {
+        const fd = new FormData(form);
+        const payload = Object.fromEntries(fd.entries());
+        payload.botcheck = Boolean(fd.get("botcheck"));
+
+        const res = await fetch(endpoint, {
             method: "POST",
             body: JSON.stringify(payload),
             headers: {
@@ -360,15 +366,16 @@ form?.addEventListener("submit", async (e) => {
                 Accept: "application/json"
             }
         });
+
         const data = await res.json().catch(() => ({}));
-        if (res.ok && data.success !== false) {
+        if (res.ok && data.success === true) {
             form.reset();
             syncAnonCounter();
-            statusEl.textContent = "Enviado.";
-        } else {
-            statusEl.textContent = "No se pudo enviar.";
+            if (statusEl) statusEl.textContent = "Enviado.";
+        } else if (statusEl) {
+            statusEl.textContent = data.message || "No se pudo enviar.";
         }
     } catch {
-        statusEl.textContent = "Error de red.";
+        if (statusEl) statusEl.textContent = "Error de red.";
     }
 });
