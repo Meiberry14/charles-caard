@@ -44,7 +44,7 @@
                 <svg class="sigil-svg"><use href="#ic-spark"/></svg>
             </div>
             <p class="preloader-kicker">PXG • CAARD DE PRESENTACIÓN</p>
-            <h2 class="preloader-title">CHEVALIER</h2>
+            <h2 class="preloader-title">MEI MEI</h2>
             <div class="progress-track">
                 <div id="progress-fill" class="progress-fill"></div>
             </div>
@@ -79,9 +79,9 @@
             <div class="avatar-box">
                 <img
                     src="https://i.pinimg.com/736x/b3/0a/f1/b30af12ff9c36ad39a9a12a905eab8e8.jpg"
-                    alt="Retrato de Charles Chevalier"
+                    alt="Retrato de Mei Mei"
                     class="avatar-img"
-                    onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 240 240%22%3E%3Crect width=%22240%22 height=%22240%22 fill=%22%230b1322%22/%3E%3Ccircle cx=%22120%22 cy=%22120%22 r=%2286%22 fill=%22none%22 stroke=%22%2338bdf8%22 stroke-opacity=%220.5%22 stroke-width=%222%22/%3E%3Ctext x=%2250%25%22 y=%2256%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23fde68a%22 font-size=%2276%22 font-family=%22serif%22%3EC%3C/text%3E%3C/svg%3E'"
+                    onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 240 240%22%3E%3Crect width=%22240%22 height=%22240%22 fill=%22%230b1322%22/%3E%3Ccircle cx=%22120%22 cy=%22120%22 r=%2286%22 fill=%22none%22 stroke=%22%2338bdf8%22 stroke-opacity=%220.5%22 stroke-width=%222%22/%3E%3Ctext x=%2250%25%22 y=%2256%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23fde68a%22 font-size=%2276%22 font-family=%22serif%22%3EM%3C/text%3E%3C/svg%3E'"
                 >
                 <span class="avatar-ring"></span>
             </div>
@@ -482,9 +482,13 @@
                 <p class="muted anon-copy">
                     Deja tu mensaje aquí, es anónimo, lo leeré cuando tenga tiempo. Insúltame, elógiame, recomiéndame algo, dime cosas sin miedo. Vamos, tira la piedra y esconde la mano.
                 </p>
-                <form id="anon-form" action="https://formsubmit.co/ajax/81616fd3d7d5f39ceb21ecd997c4e0da" method="POST" class="anon-form">
+                <form id="anon-form" action="https://api.web3forms.com/submit" method="POST" class="anon-form">
+                    <input type="hidden" name="access_key" value="cb83ba49-ef14-41d4-84a0-c0892e62ec47">
+                    <input type="hidden" name="subject" value="Mensaje anónimo - Caard">
+                    <input type="hidden" name="from_name" value="Anónimo">
+                    <input type="checkbox" name="botcheck" style="display: none;">
                     <div class="anon-field-wrap">
-                        <textarea id="anon-textarea" name="mensaje" rows="4" maxlength="1000" placeholder="Escribe tu mensaje..." required></textarea>
+                        <textarea id="anon-textarea" name="message" rows="4" maxlength="1000" placeholder="Escribe tu mensaje..." required></textarea>
                         <div class="anon-meta">
                             <span id="anon-counter" class="anon-counter">0 / 1000</span>
                         </div>
